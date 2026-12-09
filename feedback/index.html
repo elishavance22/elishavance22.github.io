@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BestBuy Supermarket – Feedback</title>
+<style>
+  /* ===== Brand colours: change these to match your logo ===== */
+  :root{
+    --brand:#123c8c;        /* main colour */
+    --brand-dark:#0b2a66;
+    --accent:#ffc533;       /* highlight colour */
+    --ink:#16191f; --muted:#6b7280; --line:#e6e8ee; --bg:#f3f5f9;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+
+  header{background:linear-gradient(160deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;padding:34px 20px 64px;text-align:center;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent);opacity:.18}
+  .logo{height:64px;max-width:200px;object-fit:contain;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:14px;display:none}
+  .wordmark{display:inline-block;font-weight:800;font-size:1.6rem;letter-spacing:-.5px;margin-bottom:6px}
+  .wordmark span{color:var(--accent)}
+  header p{margin:0;opacity:.85;font-size:.95rem}
+
+  main{max-width:520px;margin:-40px auto 0;padding:0 14px 120px;position:relative}
+  .card{background:#fff;border-radius:18px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,24,40,.06)}
+  .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+  .q h2{margin:2px 0 0;font-size:1.05rem}
+  .q small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-top:2px}
+
+  /* rating */
+  .rating{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+  .rating input,.chips input{position:absolute;opacity:0;pointer-events:none}
+  .rating label{height:44px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .12s, background .12s}
+  .rating label:active{transform:scale(.92)}
+  .rating input:checked + label{background:var(--c);color:#fff;transform:scale(1.08)}
+  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:8px}
+  .face{text-align:center;font-size:.9rem;color:var(--muted);height:20px;margin-top:6px}
+
+  /* option chips */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips label{display:flex;align-items:center;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:.88rem;cursor:pointer;min-height:52px}
+  .chips label i{font-style:normal;font-size:1.15rem}
+  .chips input:checked + label{border-color:var(--brand);background:#eef3ff;color:var(--brand-dark);font-weight:600}
+
+  textarea,input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.92rem;background:#fff}
+  textarea{min-height:80px;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--brand)}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .bar div{max-width:520px;margin:0 auto}
+  button{width:100%;padding:16px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:1.08rem;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6}
+  .note{text-align:center;color:var(--muted);font-size:.75rem;margin:6px 0 0}
+  .err{color:#b42318;text-align:center;font-size:.85rem;margin:6px 0 0;display:none}
+
+  .thanks{display:none;text-align:center;padding:40px 20px}
+  .tick{width:76px;height:76px;border-radius:50%;background:var(--brand);color:var(--accent);font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .thanks h2{margin:0 0 6px}
+  .thanks p{color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<header>
+  <!-- Upload your logo to the repo as logo.png and it shows here automatically -->
+  <img class="logo" src="logo.png" alt="BestBuy Supermarket" onload="this.style.display='inline-block';document.querySelector('.wordmark').style.display='none'">
+  <div class="wordmark">BestBuy <span>Supermarket</span></div>
+  <p>How was your visit today? It takes under a minute.</p>
+</header>
+
+<main>
+<form id="fb">
+  <div class="card">
+    <div class="q"><div class="num">1</div><h2>How would you rate us?<small>1 = very poor · 10 = excellent</small></h2></div>
+    <div class="rating" id="rating"></div>
+    <div class="scale"><span>Very poor</span><span>Excellent</span></div>
+    <div class="face" id="face"></div>
+  </div>
+
+  <div class="card">
+    <div class="q"><div class="num">2</div><h2>What can we improve?<small>Tap any that apply</small></h2></div>
+    <div class="chips" data-group="improve">
+      <span data-i="🛒" data-opt="More product variety"></span>
+      <span data-i="🏷️" data-opt="Better prices &amp; discounts"></span>
+      <span data-i="📦" data-opt="Keep items in stock"></span>
+      <span data-i="⚡" data-opt="Faster checkout"></span>
+      <span data-i="😊" data-opt="Friendlier staff"></span>
+      <span data-i="🔍" data-opt="Easier to find items"></span>
+    </div>
+    <input type="text" name="improve_other" placeholder="Something else? (optional)">
+  </div>
+
+  <div class="card">
+    <div class="q"><div class="num">3</div><h2>What would you buy if we had it?<small>Tap any that apply</small></h2></div>
+    <div class="chips" data-group="products">
+      <span data-i="🥬" data-opt="Fruits &amp; vegetables"></span>
+      <span data-i="🧴" data-opt="Toiletries &amp; beauty"></span>
+      <span data-i="🍼" data-opt="Baby products"></span>
+      <span data-i="🧽" data-opt="Household &amp; cleaning"></span>
+      <span data-i="🍳" data-opt="Kitchen items"></span>
+      <span data-i="💊" data-opt="Pharmacy items"></span>
+    </div>
+    <input type="text" name="product_wish" placeholder="A product or brand you wish we had (optional)">
+  </div>
+
+  <div class="card">
+    <div class="q"><div class="num">4</div><h2>Anything else to tell us?<small>Optional</small></h2></div>
+    <textarea name="comments" placeholder="Write here…"></textarea>
+  </div>
+</form>
+
+<div class="thanks card" id="thanks">
+  <div class="tick">✓</div>
+  <h2>Thank you!</h2>
+  <p>Your feedback helps us serve you better.</p>
+</div>
+</main>
+
+<div class="bar" id="bar"><div>
+  <button type="submit" form="fb" id="send">Confirm</button>
+  <p class="note">All questions are optional</p>
+  <p class="err" id="err">Couldn't send. Check your internet and tap Confirm again.</p>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+// 1–10 rating, coloured from red to green
+const r = document.getElementById('rating'), face = document.getElementById('face');
+const words = ['','Very poor','Poor','Poor','Below average','Average','Okay','Good','Very good','Great','Excellent'];
+for (let i = 1; i <= 10; i++) {
+  const hue = Math.round((i - 1) * 13);   // 0 = red ... 117 = green
+  r.insertAdjacentHTML('beforeend',
+    `<input type="radio" name="rating" id="r${i}" value="${i}"><label for="r${i}" style="--c:hsl(${hue} 70% 45%)">${i}</label>`);
+}
+let last = null;
+r.addEventListener('click', e => {
+  if (e.target.tagName !== 'INPUT') return;
+  if (last === e.target) { e.target.checked = false; last = null; face.textContent = ''; }
+  else { last = e.target; face.textContent = words[e.target.value]; }
+});
+
+// option chips
+let n = 0;
+document.querySelectorAll('.chips').forEach(box => {
+  box.querySelectorAll('span[data-opt]').forEach(s => {
+    const id = 'c' + (n++), t = document.createElement('div');
+    t.textContent = s.dataset.opt;
+    s.outerHTML = `<input type="checkbox" name="${box.dataset.group}" id="${id}" value="${t.innerHTML}"><label for="${id}"><i>${s.dataset.i}</i>${t.innerHTML}</label>`;
+  });
+});
+
+document.getElementById('fb').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = document.getElementById('send'), err = document.getElementById('err');
+  const pick = name => [...f.querySelectorAll(`[name="${name}"]:checked`)].map(x => x.value).join(' | ');
+  const data = {
+    rating: (f.querySelector('[name=rating]:checked') || {}).value || '',
+    improve: pick('improve'),
+    improve_other: f.improve_other.value.trim(),
+    products: pick('products'),
+    product_wish: f.product_wish.value.trim(),
+    comments: f.comments.value.trim()
+  };
+  btn.disabled = true; btn.textContent = 'Sending…'; err.style.display = 'none';
+  try {
+    const url = (window.FEEDBACK_CONFIG || {}).SCRIPT_URL || '';
+    if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('not set up');
+    await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) });
+    f.style.display = 'none';
+    document.getElementById('bar').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+    window.scrollTo(0, 0);
+  } catch (x) {
+    err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Confirm';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Feedback Dashboard – BestBuy Supermarket</title>
+<style>
+  :root{--brand:#123c8c;--brand-dark:#0b2a66;--accent:#ffc533;--ink:#16191f;--muted:#6b7280;--line:#e6e8ee;--bg:#f3f5f9;--good:#1f9d55;--bad:#d64545}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(160deg,var(--brand),var(--brand-dark));color:#fff;padding:20px 16px 56px}
+  .top{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header h1{margin:0;font-size:1.2rem} header h1 span{color:var(--accent)}
+  header p{margin:2px 0 0;opacity:.8;font-size:.8rem}
+  .hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:.85rem;cursor:pointer}
+  main{max-width:960px;margin:-40px auto 40px;padding:0 14px}
+  .periods{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+  .periods button{flex:none;border:0;background:#fff;border-radius:999px;padding:9px 14px;font-size:.85rem;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,40,.08)}
+  .periods button.on{background:var(--accent);font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(16,24,40,.06)}
+  .kpi b{display:block;font-size:1.7rem;line-height:1.1}
+  .kpi span{color:var(--muted);font-size:.78rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(16,24,40,.06)}
+  .card h2{margin:0 0 12px;font-size:.95rem}
+  .row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:8px;margin:8px 0;font-size:.85rem}
+  .track{background:var(--bg);border-radius:6px;height:12px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:var(--brand)}
+  .val{text-align:right;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dist{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:6px}
+  .dist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.72rem;color:var(--muted)}
+  .dist i{display:block;width:100%;border-radius:5px 5px 0 0;min-height:2px}
+  .dist em{font-style:normal;margin-top:4px;font-weight:600;color:var(--ink)}
+  .wide{grid-column:1/-1}
+  .list{max-height:460px;overflow-y:auto}
+  .item{border-top:1px solid var(--line);padding:10px 0;font-size:.88rem}
+  .item:first-child{border-top:0}
+  .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.75rem;margin-bottom:4px}
+  .pill{padding:2px 8px;border-radius:999px;color:#fff;font-weight:700;font-size:.72rem}
+  .tag{color:var(--muted);font-size:.75rem}
+  .empty{color:var(--muted);font-size:.85rem;padding:8px 0}
+  .gate{max-width:380px;margin:40px auto;text-align:center}
+  .gate input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;margin:12px 0}
+  .gate button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;font-size:1rem}
+  .msg{color:var(--bad);font-size:.85rem;min-height:1em}
+  .banner{background:#fff7da;border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-size:.82rem;margin-bottom:14px}
+  @media (max-width:720px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 66px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div><h1>BestBuy <span>Feedback</span></h1><p id="updated">Customer feedback dashboard</p></div>
+  <div><button class="hbtn" id="refresh">↻ Refresh</button> <button class="hbtn" id="csv">⬇ CSV</button></div>
+</div></header>
+
+<main>
+  <div class="card gate" id="gate" style="display:none">
+    <h2>Enter dashboard key</h2>
+    <p class="tag">You only need to do this once on this phone.</p>
+    <input type="password" id="key" placeholder="Dashboard key">
+    <button id="go">Open dashboard</button>
+    <p class="msg" id="gmsg"></p>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="banner" id="demo" style="display:none">This is sample data so you can see how the dashboard looks.</div>
+    <div class="periods" id="periods">
+      <button data-d="1">Today</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="0">All time</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="k-n">0</b><span>Responses</span></div>
+      <div class="kpi"><b id="k-avg">–</b><span>Average rating /10</span></div>
+      <div class="kpi"><b id="k-happy" style="color:var(--good)">–</b><span>Happy (8–10)</span></div>
+      <div class="kpi"><b id="k-unhappy" style="color:var(--bad)">–</b><span>Unhappy (1–4)</span></div>
+    </div>
+    <div class="grid">
+      <div class="card wide"><h2>Rating breakdown</h2><div class="dist" id="dist"></div></div>
+      <div class="card"><h2>What customers want improved</h2><div id="improve"></div></div>
+      <div class="card"><h2>What they'd buy if we had it</h2><div id="products"></div></div>
+      <div class="card wide"><h2>Written feedback</h2><div class="list" id="notes"></div></div>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+const URL_ = (window.FEEDBACK_CONFIG || {}).SCRIPT_URL || '';
+const DEMO = new URLSearchParams(location.search).has('demo');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hue = r => `hsl(${Math.round((r - 1) * 13)} 70% 45%)`;
+let rows = [], days = 7;
+function getKey(){ try { return localStorage.getItem('fbkey') || ''; } catch(e){ return ''; } }
+function setKey(k){ try { localStorage.setItem('fbkey', k); } catch(e){} }
+
+function demoRows(){
+  const imp = ['More product variety','Better prices & discounts','Keep items in stock','Faster checkout','Friendlier staff','Easier to find items'];
+  const pro = ['Fruits & vegetables','Toiletries & beauty','Baby products','Household & cleaning','Kitchen items','Pharmacy items'];
+  const notes = ['Queue was long at 6pm','Please stock Indomie chicken pepper soup flavour','Staff were very helpful today','Bring back the Peak milk refill packs','',''];
+  const out = [];
+  for (let i = 0; i < 60; i++) {
+    const r = Math.max(1, Math.min(10, Math.round(7 + (Math.random() - .55) * 6)));
+    out.push({ time: new Date(Date.now() - Math.random() * 25 * 864e5).toISOString(), rating: r,
+      improve: imp.filter(() => Math.random() < .3).join(' | '), improve_other: '',
+      products: pro.filter(() => Math.random() < .28).join(' | '),
+      product_wish: Math.random() < .15 ? 'Cooking gas refill' : '', comments: notes[i % notes.length] });
+  }
+  return out;
+}
+
+async function load(){
+  if (DEMO) { rows = demoRows(); $('demo').style.display = 'block'; show(); return; }
+  if (!/^https:\/\/script\.google\.com\//.test(URL_)) { gate('The form is not connected to Google Sheets yet. Add the script link to config.js.'); return; }
+  const key = getKey();
+  if (!key) { gate(''); return; }
+  $('updated').textContent = 'Loading…';
+  try {
+    const res = await fetch(URL_ + '?key=' + encodeURIComponent(key));
+    const j = await res.json();
+    if (j.error) { setKey(''); gate('Wrong key. Try again.'); return; }
+    rows = j.rows || []; show();
+  } catch (e) { $('updated').textContent = 'Could not load. Check your internet.'; }
+}
+function gate(msg){ $('app').style.display = 'none'; $('gate').style.display = 'block'; $('gmsg').textContent = msg; }
+function show(){
+  $('gate').style.display = 'none'; $('app').style.display = 'block';
+  $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  render();
+}
+
+function inPeriod(r){
+  if (!days) return true;
+  const t = new Date(r.time);
+  if (days === 1) { const s = new Date(); s.setHours(0,0,0,0); return t >= s; }
+  return t >= new Date(Date.now() - days * 864e5);
+}
+function bars(el, list, total){
+  const counts = {};
+  list.forEach(s => String(s || '').split('|').map(x => x.trim()).filter(Boolean).forEach(x => counts[x] = (counts[x] || 0) + 1));
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  if (!top.length) { el.innerHTML = '<p class="empty">No answers yet.</p>'; return; }
+  const max = top[0][1];
+  el.innerHTML = top.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${v / max * 100}%"></div></div><span class="val">${v} · ${Math.round(v / total * 100)}%</span></div>`).join('');
+}
+function render(){
+  const d = rows.filter(inPeriod);
+  const rated = d.map(r => Number(r.rating)).filter(n => n >= 1 && n <= 10);
+  $('k-n').textContent = d.length;
+  $('k-avg').textContent = rated.length ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1) : '–';
+  $('k-happy').textContent = rated.length ? Math.round(rated.filter(n => n >= 8).length / rated.length * 100) + '%' : '–';
+  $('k-unhappy').textContent = rated.length ? Math.round(rated.filter(n => n <= 4).length / rated.length * 100) + '%' : '–';
+
+  const c = Array(11).fill(0); rated.forEach(n => c[n]++);
+  const m = Math.max(1, ...c);
+  $('dist').innerHTML = c.slice(1).map((v, i) => `<div>${v || ''}<i style="height:${v / m * 100}%;background:${hue(i + 1)}"></i><em>${i + 1}</em></div>`).join('');
+
+  bars($('improve'), d.map(r => r.improve), d.length || 1);
+  bars($('products'), d.map(r => r.products), d.length || 1);
+
+  const notes = d.filter(r => r.comments || r.improve_other || r.product_wish).sort((a, b) => new Date(b.time) - new Date(a.time));
+  $('notes').innerHTML = notes.length ? notes.map(r => {
+    const when = new Date(r.time).toLocaleString('en-NG', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+    const pill = r.rating ? `<span class="pill" style="background:${hue(Number(r.rating))}">${esc(r.rating)}/10</span>` : '';
+    const parts = [];
+    if (r.comments) parts.push(`<div>${esc(r.comments)}</div>`);
+    if (r.improve_other) parts.push(`<div><span class="tag">Improve:</span> ${esc(r.improve_other)}</div>`);
+    if (r.product_wish) parts.push(`<div><span class="tag">Wants:</span> ${esc(r.product_wish)}</div>`);
+    return `<div class="item"><div class="meta">${pill}<span>${when}</span></div>${parts.join('')}</div>`;
+  }).join('') : '<p class="empty">No written feedback in this period.</p>';
+}
+
+$('periods').addEventListener('click', e => {
+  if (!e.target.dataset.d) return;
+  days = Number(e.target.dataset.d);
+  [...$('periods').children].forEach(b => b.classList.toggle('on', b === e.target));
+  render();
+});
+$('go').onclick = () => { setKey($('key').value.trim()); load(); };
+$('key').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
+$('refresh').onclick = load;
+$('csv').onclick = () => {
+  const h = ['time','rating','improve','improve_other','products','product_wish','comments'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = [h.join(','), ...rows.map(r => h.map(k => q(r[k])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+  a.download = 'bestbuy-feedback.csv'; a.click();
+};
+load();
+</script>
+</body>
+</html>
