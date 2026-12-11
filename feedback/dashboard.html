@@ -59,7 +59,7 @@
   <div class="card gate" id="gate" style="display:none">
     <h2>Enter dashboard key</h2>
     <p class="tag">You only need to do this once on this phone.</p>
-    <input type="password" id="key" placeholder="Dashboard key">
+    <input type="text" id="key" placeholder="Dashboard key" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
     <button id="go">Open dashboard</button>
     <p class="msg" id="gmsg"></p>
   </div>
@@ -113,7 +113,7 @@ function demoRows(){
 async function load(){
   if (DEMO) { rows = demoRows(); $('demo').style.display = 'block'; show(); return; }
   if (!/^https:\/\/script\.google\.com\//.test(URL_)) { gate('The form is not connected to Google Sheets yet. Add the script link to config.js.'); return; }
-  const key = getKey();
+  const key = getKey().replace(/\s+/g, '').toLowerCase();
   if (!key) { gate(''); return; }
   $('updated').textContent = 'Loading…';
   try {
@@ -177,7 +177,7 @@ $('periods').addEventListener('click', e => {
   [...$('periods').children].forEach(b => b.classList.toggle('on', b === e.target));
   render();
 });
-$('go').onclick = () => { setKey($('key').value.trim()); load(); };
+$('go').onclick = () => { setKey($('key').value.replace(/\s+/g, '').toLowerCase()); load(); };
 $('key').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
 $('refresh').onclick = load;
 $('csv').onclick = () => {
