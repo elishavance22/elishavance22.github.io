@@ -3,171 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BestBuy Supermarket – Feedback</title>
+<meta name="theme-color" content="#0b2a66">
+<title>BestBuy Supermarket – Feedback Survey</title>
 <style>
-  /* ===== Brand colours: change these to match your logo ===== */
+  /* ===== Brand colours: change these to match the logo ===== */
   :root{
-    --brand:#123c8c;        /* main colour */
-    --brand-dark:#0b2a66;
-    --accent:#ffc533;       /* highlight colour */
-    --ink:#16191f; --muted:#6b7280; --line:#e6e8ee; --bg:#f3f5f9;
+    --brand:#123c8c; --brand-dark:#0b2a66; --accent:#ffc533;
+    --ink:#16191f; --muted:#6b7280; --line:#e6e8ee; --soft:#eef3ff;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  html,body{height:100%;margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+       background:radial-gradient(120% 80% at 100% 0%,#2a5bc4 0%,var(--brand) 40%,var(--brand-dark) 100%);
+       overflow:hidden}
+  /* floating background blobs */
+  .blob{position:fixed;border-radius:50%;filter:blur(2px);opacity:.18;pointer-events:none;animation:float 14s ease-in-out infinite}
+  .b1{width:260px;height:260px;background:var(--accent);top:-80px;right:-80px}
+  .b2{width:180px;height:180px;background:#fff;bottom:-60px;left:-50px;animation-delay:-5s}
+  .b3{width:90px;height:90px;background:var(--accent);bottom:22%;right:8%;animation-delay:-9s}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,22px)}}
 
-  header{background:linear-gradient(160deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;padding:34px 20px 64px;text-align:center;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent);opacity:.18}
-  .logo{height:64px;max-width:200px;object-fit:contain;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:14px;display:none}
-  .wordmark{display:inline-block;font-weight:800;font-size:1.6rem;letter-spacing:-.5px;margin-bottom:6px}
-  .wordmark span{color:var(--accent)}
-  header p{margin:0;opacity:.85;font-size:.95rem}
+  .app{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;justify-content:space-between;color:#fff;min-height:44px}
+  .back{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:1.2rem;cursor:pointer;transition:opacity .2s}
+  .back[hidden]{display:block;visibility:hidden}
+  .step{font-size:.8rem;opacity:.85;font-weight:600;letter-spacing:.4px}
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin:10px 0 18px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 
-  main{max-width:520px;margin:-40px auto 0;padding:0 14px 120px;position:relative}
-  .card{background:#fff;border-radius:18px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,24,40,.06)}
-  .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
-  .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-  .q h2{margin:2px 0 0;font-size:1.05rem}
-  .q small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-top:2px}
+  .stage{position:relative;flex:1}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;
+          opacity:0;transform:translateX(60px) scale(.98);pointer-events:none;
+          transition:opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1)}
+  .screen.on{opacity:1;transform:none;pointer-events:auto}
+  .screen.left{transform:translateX(-60px) scale(.98)}
+  .card{background:#fff;border-radius:26px;padding:26px 20px 20px;box-shadow:0 20px 50px rgba(5,15,40,.35);display:flex;flex-direction:column;max-height:100%;overflow-y:auto}
+  .card > *{opacity:0;transform:translateY(12px)}
+  .screen.on .card > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) forwards}
+  .screen.on .card > *:nth-child(2){animation-delay:.06s}
+  .screen.on .card > *:nth-child(3){animation-delay:.12s}
+  .screen.on .card > *:nth-child(4){animation-delay:.18s}
+  .screen.on .card > *:nth-child(5){animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .kicker{font-size:.75rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  h1{font-size:1.45rem;line-height:1.25;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:.9rem;margin:0 0 20px}
+
+  /* welcome */
+  .welcome{justify-content:center;text-align:center;color:#fff}
+  .logo-wrap{width:108px;height:108px;margin:0 auto 20px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+  .logo-wrap img{max-width:84%;max-height:84%;object-fit:contain;display:none}
+  .logo-wrap b{font-size:2.6rem}
+  @keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+  .welcome h1{font-size:1.9rem;color:#fff;animation:fadeUp .7s .2s both}
+  .welcome h1 span{color:var(--accent)}
+  .welcome p{opacity:.85;margin:6px 0 34px;animation:fadeUp .7s .35s both}
+  .welcome .btn{animation:fadeUp .7s .5s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .btn{width:100%;padding:17px;border:0;border-radius:16px;background:var(--accent);color:var(--brand-dark);font-size:1.08rem;font-weight:800;cursor:pointer;transition:transform .15s, opacity .2s, box-shadow .2s;box-shadow:0 8px 22px rgba(255,197,51,.35)}
+  .btn:active{transform:scale(.97)}
+  .btn.blue{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(18,60,140,.3)}
+  .btn:disabled{opacity:.6}
+  .skip{background:none;border:0;color:var(--muted);font-size:.9rem;padding:12px;margin-top:4px;cursor:pointer;width:100%}
+  .actions{margin-top:auto;padding-top:18px}
 
   /* rating */
-  .rating{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-  .rating input,.chips input{position:absolute;opacity:0;pointer-events:none}
-  .rating label{height:44px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;cursor:pointer;transition:transform .12s, background .12s}
-  .rating label:active{transform:scale(.92)}
-  .rating input:checked + label{background:var(--c);color:#fff;transform:scale(1.08)}
-  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:8px}
-  .face{text-align:center;font-size:.9rem;color:var(--muted);height:20px;margin-top:6px}
+  .face{font-size:4.2rem;text-align:center;height:84px;line-height:84px;transition:transform .3s}
+  .face.bump{animation:bump .4s}
+  @keyframes bump{40%{transform:scale(1.25) rotate(-6deg)}}
+  .rate-word{text-align:center;font-weight:700;height:24px;margin-bottom:14px;color:var(--muted)}
+  .rating{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .rating button{height:54px;border:0;border-radius:14px;background:#f1f3f8;font-size:1.1rem;font-weight:800;color:var(--ink);cursor:pointer;transition:transform .15s, background .2s, color .2s}
+  .rating button:active{transform:scale(.9)}
+  .rating button.sel{background:var(--c);color:#fff;transform:scale(1.08);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:10px}
 
-  /* option chips */
-  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .chips label{display:flex;align-items:center;gap:8px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:.88rem;cursor:pointer;min-height:52px}
-  .chips label i{font-style:normal;font-size:1.15rem}
-  .chips input:checked + label{border-color:var(--brand);background:#eef3ff;color:var(--brand-dark);font-weight:600}
+  /* chips */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips button{display:flex;align-items:center;gap:9px;text-align:left;padding:14px 12px;min-height:60px;border:2px solid var(--line);border-radius:16px;background:#fff;font-size:.9rem;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
+  .chips button:active{transform:scale(.95)}
+  .chips button i{font-style:normal;font-size:1.3rem}
+  .chips button.sel{border-color:var(--brand);background:var(--soft);color:var(--brand-dark);font-weight:700}
+  .chips button.sel i{animation:bump .4s}
 
-  textarea,input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.92rem;background:#fff}
-  textarea{min-height:80px;resize:vertical}
-  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--brand)}
+  textarea{width:100%;min-height:150px;padding:16px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:1rem;resize:none;transition:border-color .2s}
+  textarea:focus{outline:none;border-color:var(--brand)}
+  .count{text-align:right;color:var(--muted);font-size:.75rem;margin-top:6px}
+  .err{color:#b42318;text-align:center;font-size:.85rem;margin-top:10px;display:none}
 
-  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .bar div{max-width:520px;margin:0 auto}
-  button{width:100%;padding:16px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:1.08rem;font-weight:700;cursor:pointer}
-  button:disabled{opacity:.6}
-  .note{text-align:center;color:var(--muted);font-size:.75rem;margin:6px 0 0}
-  .err{color:#b42318;text-align:center;font-size:.85rem;margin:6px 0 0;display:none}
+  /* thank you */
+  .thanks{justify-content:center;text-align:center;color:#fff}
+  .tick{width:110px;height:110px;margin:0 auto 22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,197,51,.6)}
+  .screen.on .tick{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both, pulse 2s 1s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 26px rgba(255,197,51,0)}100%{box-shadow:0 0 0 0 rgba(255,197,51,0)}}
+  .tick svg{width:56px;height:56px}
+  .tick path{stroke:var(--brand-dark);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+  .screen.on .tick path{animation:draw .5s .45s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .thanks h1{color:#fff;font-size:1.9rem;animation:fadeUp .6s .5s both}
+  .thanks p{opacity:.85;animation:fadeUp .6s .65s both}
+  .confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-  .thanks{display:none;text-align:center;padding:40px 20px}
-  .tick{width:76px;height:76px;border-radius:50%;background:var(--brand);color:var(--accent);font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-  .thanks h2{margin:0 0 6px}
-  .thanks p{color:var(--muted);margin:0}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header>
-  <!-- Upload your logo to the repo as logo.png and it shows here automatically -->
-  <img class="logo" src="logo.png" alt="BestBuy Supermarket" onload="this.style.display='inline-block';document.querySelector('.wordmark').style.display='none'">
-  <div class="wordmark">BestBuy <span>Supermarket</span></div>
-  <p>How was your visit today? It takes under a minute.</p>
-</header>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<main>
-<form id="fb">
-  <div class="card">
-    <div class="q"><div class="num">1</div><h2>How would you rate us?<small>1 = very poor · 10 = excellent</small></h2></div>
-    <div class="rating" id="rating"></div>
-    <div class="scale"><span>Very poor</span><span>Excellent</span></div>
-    <div class="face" id="face"></div>
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" hidden aria-label="Back">←</button>
+    <span class="step" id="stepTxt"></span>
+    <span style="width:40px"></span>
   </div>
+  <div class="bar"><i id="bar"></i></div>
 
-  <div class="card">
-    <div class="q"><div class="num">2</div><h2>What can we improve?<small>Tap any that apply</small></h2></div>
-    <div class="chips" data-group="improve">
-      <span data-i="🛒" data-opt="More product variety"></span>
-      <span data-i="🏷️" data-opt="Better prices &amp; discounts"></span>
-      <span data-i="📦" data-opt="Keep items in stock"></span>
-      <span data-i="⚡" data-opt="Faster checkout"></span>
-      <span data-i="😊" data-opt="Friendlier staff"></span>
-      <span data-i="🔍" data-opt="Easier to find items"></span>
-    </div>
-    <input type="text" name="improve_other" placeholder="Something else? (optional)">
+  <div class="stage">
+    <!-- 0: welcome -->
+    <section class="screen welcome on" data-s="0">
+      <div class="logo-wrap">
+        <!-- Upload the logo as logo.png in this folder and it appears here -->
+        <img src="logo.png" alt="BestBuy Supermarket" onload="this.style.display='block';this.nextElementSibling.style.display='none'">
+        <b>🛒</b>
+      </div>
+      <h1>BestBuy <span>Supermarket</span></h1>
+      <p>Help us serve you better.<br>4 quick questions · under a minute</p>
+      <button class="btn" data-next>Start</button>
+    </section>
+
+    <!-- 1: rating -->
+    <section class="screen" data-s="1">
+      <div class="card">
+        <div class="kicker">Question 1</div>
+        <h1>How would you rate us today?</h1>
+        <p class="sub">Tap a number from 1 to 10</p>
+        <div>
+          <div class="face" id="face">🙂</div>
+          <div class="rate-word" id="word">&nbsp;</div>
+          <div class="rating" id="rating"></div>
+          <div class="scale"><span>Very poor</span><span>Excellent</span></div>
+        </div>
+        <div class="actions"><button class="skip" data-next>Skip</button></div>
+      </div>
+    </section>
+
+    <!-- 2: improve -->
+    <section class="screen" data-s="2">
+      <div class="card">
+        <div class="kicker">Question 2</div>
+        <h1>What can we improve?</h1>
+        <p class="sub">Tap any that apply</p>
+        <div class="chips" id="improve"></div>
+        <div class="actions">
+          <button class="btn blue" data-next>Next</button>
+          <button class="skip" data-next>Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: product wish -->
+    <section class="screen" data-s="3">
+      <div class="card">
+        <div class="kicker">Question 3</div>
+        <h1>What would you buy if we had it?</h1>
+        <p class="sub">Any product or brand you wish we sold</p>
+        <div>
+          <textarea id="wish" maxlength="300" placeholder="e.g. a brand of milk, a snack, baby items…"></textarea>
+          <div class="count"><span id="wishN">0</span>/300</div>
+        </div>
+        <div class="actions">
+          <button class="btn blue" data-next>Next</button>
+          <button class="skip" data-next>Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: comments -->
+    <section class="screen" data-s="4">
+      <div class="card">
+        <div class="kicker">Question 4</div>
+        <h1>Anything else to tell us?</h1>
+        <p class="sub">Praise, complaints, ideas — we read them all</p>
+        <div>
+          <textarea id="comments" maxlength="1000" placeholder="Write here…"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" id="send">Confirm</button>
+          <p class="err" id="err">Couldn't send. Check your internet and tap Confirm again.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5: thanks -->
+    <section class="screen thanks" data-s="5">
+      <div class="tick"><svg viewBox="0 0 52 52"><path d="M14 27 l8 8 l16 -18"/></svg></div>
+      <h1>Thank you!</h1>
+      <p>Your feedback helps us serve you better.</p>
+    </section>
   </div>
-
-  <div class="card">
-    <div class="q"><div class="num">3</div><h2>What would you buy if we had it?<small>Optional</small></h2></div>
-    <textarea name="product_wish" maxlength="300" placeholder="Write any product or brand you wish we had (optional)"></textarea>
-  </div>
-
-  <div class="card">
-    <div class="q"><div class="num">4</div><h2>Anything else to tell us?<small>Optional</small></h2></div>
-    <textarea name="comments" placeholder="Write here…"></textarea>
-  </div>
-</form>
-
-<div class="thanks card" id="thanks">
-  <div class="tick">✓</div>
-  <h2>Thank you!</h2>
-  <p>Your feedback helps us serve you better.</p>
 </div>
-</main>
-
-<div class="bar" id="bar"><div>
-  <button type="submit" form="fb" id="send">Confirm</button>
-  <p class="note">All questions are optional</p>
-  <p class="err" id="err">Couldn't send. Check your internet and tap Confirm again.</p>
-</div></div>
 
 <script src="config.js?v=2"></script>
 <script>
-// 1–10 rating, coloured from red to green
-const r = document.getElementById('rating'), face = document.getElementById('face');
-const words = ['','Very poor','Poor','Poor','Below average','Average','Okay','Good','Very good','Great','Excellent'];
-for (let i = 1; i <= 10; i++) {
-  const hue = Math.round((i - 1) * 13);   // 0 = red ... 117 = green
-  r.insertAdjacentHTML('beforeend',
-    `<input type="radio" name="rating" id="r${i}" value="${i}"><label for="r${i}" style="--c:hsl(${hue} 70% 45%)">${i}</label>`);
+const $ = id => document.getElementById(id);
+const screens = [...document.querySelectorAll('.screen')];
+const QUESTIONS = 4;
+let cur = 0, rating = '';
+
+function go(n){
+  if (n === cur || n < 0 || n >= screens.length) return;
+  const fwd = n > cur;
+  screens[cur].classList.remove('on');
+  screens[cur].classList.toggle('left', fwd);
+  screens[n].classList.remove('left');
+  // place incoming screen on the correct side before animating in
+  if (!fwd) { screens[n].style.transition = 'none'; screens[n].classList.add('left'); void screens[n].offsetWidth; screens[n].style.transition = ''; screens[n].classList.remove('left'); }
+  screens[n].classList.add('on');
+  cur = n;
+  const q = Math.min(n, QUESTIONS);
+  $('bar').style.width = (n === 0 ? 0 : (n > QUESTIONS ? 100 : (q - 1) / QUESTIONS * 100 + 12)) + '%';
+  $('stepTxt').textContent = n >= 1 && n <= QUESTIONS ? `${n} of ${QUESTIONS}` : '';
+  $('back').hidden = !(n >= 2 && n <= QUESTIONS);
+  if (n > QUESTIONS) $('bar').style.width = '100%';
+  document.activeElement && document.activeElement.blur();
 }
-let last = null;
-r.addEventListener('click', e => {
-  if (e.target.tagName !== 'INPUT') return;
-  if (last === e.target) { e.target.checked = false; last = null; face.textContent = ''; }
-  else { last = e.target; face.textContent = words[e.target.value]; }
+document.addEventListener('click', e => { if (e.target.closest('[data-next]')) go(cur + 1); });
+$('back').onclick = () => go(cur - 1);
+
+// Question 1: rating — tapping a number moves on automatically
+const faces = ['','😡','😠','😞','🙁','😐','🙂','😊','😃','😄','🤩'];
+const words = ['','Very poor','Poor','Not good','Below average','Okay','Fair','Good','Very good','Great','Excellent!'];
+for (let i = 1; i <= 10; i++) {
+  const b = document.createElement('button');
+  b.textContent = i;
+  b.style.setProperty('--c', `hsl(${Math.round((i - 1) * 13)} 72% 45%)`);
+  b.onclick = () => {
+    [...$('rating').children].forEach(x => x.classList.toggle('sel', x === b));
+    rating = String(i);
+    $('face').textContent = faces[i]; $('word').textContent = words[i];
+    $('face').classList.remove('bump'); void $('face').offsetWidth; $('face').classList.add('bump');
+    setTimeout(() => { if (cur === 1) go(2); }, 650);
+  };
+  $('rating').appendChild(b);
+}
+
+// Question 2: improvements
+const IMPROVE = [['🛒','More product variety'],['🏷️','Better prices & discounts'],['📦','Keep items in stock'],['⚡','Faster checkout'],['😊','Friendlier staff'],['🔍','Easier to find items']];
+IMPROVE.forEach(([icon, label]) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<i>${icon}</i><span></span>`;
+  b.querySelector('span').textContent = label;
+  b.dataset.v = label;
+  b.onclick = () => b.classList.toggle('sel');
+  $('improve').appendChild(b);
 });
 
-// option chips
-let n = 0;
-document.querySelectorAll('.chips').forEach(box => {
-  box.querySelectorAll('span[data-opt]').forEach(s => {
-    const id = 'c' + (n++), t = document.createElement('div');
-    t.textContent = s.dataset.opt;
-    s.outerHTML = `<input type="checkbox" name="${box.dataset.group}" id="${id}" value="${t.innerHTML}"><label for="${id}"><i>${s.dataset.i}</i>${t.innerHTML}</label>`;
-  });
-});
+$('wish').addEventListener('input', () => $('wishN').textContent = $('wish').value.length);
 
-document.getElementById('fb').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, btn = document.getElementById('send'), err = document.getElementById('err');
-  const pick = name => [...f.querySelectorAll(`[name="${name}"]:checked`)].map(x => x.value).join(' | ');
+function confetti(){
+  const colors = ['#ffc533','#ffffff','#4f86ff','#ffdf80'];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('i');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = 2 + Math.random() * 2 + 's';
+    c.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+$('send').onclick = async () => {
+  const btn = $('send'), err = $('err');
   const data = {
-    rating: (f.querySelector('[name=rating]:checked') || {}).value || '',
-    improve: pick('improve'),
-    improve_other: f.improve_other.value.trim(),
-    products: pick('products'),
-    product_wish: f.product_wish.value.trim(),
-    comments: f.comments.value.trim()
+    rating,
+    improve: [...$('improve').querySelectorAll('.sel')].map(b => b.dataset.v).join(' | '),
+    improve_other: '',
+    products: '',
+    product_wish: $('wish').value.trim(),
+    comments: $('comments').value.trim()
   };
   btn.disabled = true; btn.textContent = 'Sending…'; err.style.display = 'none';
   try {
     const url = (window.FEEDBACK_CONFIG || {}).SCRIPT_URL || '';
     if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('not set up');
     await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) });
-    f.style.display = 'none';
-    document.getElementById('bar').style.display = 'none';
-    document.getElementById('thanks').style.display = 'block';
-    window.scrollTo(0, 0);
+    go(5); confetti();
   } catch (x) {
     err.style.display = 'block';
     btn.disabled = false; btn.textContent = 'Confirm';
   }
-});
+};
 </script>
 </body>
 </html>
