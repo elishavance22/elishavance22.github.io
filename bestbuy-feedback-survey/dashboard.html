@@ -489,7 +489,9 @@ async function ask(q){
   q = q.trim(); if (!q) return;
   $('sugg').style.display = 'none';
   addMsg('user', esc(q)); $('askIn').value = ''; $('askBtn').disabled = true;
-  const t = addMsg('ai', '<div class="typing"><i></i><i></i><i></i></div>'); t.style.padding = '0';
+  const t = addMsg('ai', '<div style="display:flex;align-items:center;gap:8px;padding:4px 10px 4px 0"><div class="typing"><i></i><i></i><i></i></div><small style="color:#6b7280" class="tlabel">Reading the feedback…</small></div>'); t.style.padding = '0';
+  const labels = ['Reading the feedback…', 'Counting the answers…', 'Writing your answer…'];
+  let li = 0; const lt = setInterval(() => { const el = t.querySelector('.tlabel'); if (el) el.textContent = labels[Math.min(++li, labels.length - 1)]; }, 2500);
   try {
     let answer;
     if (DEMO) { await new Promise(r => setTimeout(r, 900)); answer = 'This is demo mode, so I can\'t read real data. On the real dashboard I answer from your Google Sheet.'; }
@@ -504,7 +506,7 @@ async function ask(q){
     chat.push({ r: 'user', t: q }, { r: 'model', t: answer.slice(0, 600) });
   } catch (e) {
     t.remove(); addMsg('err', esc(e.message && !/fetch/i.test(e.message) ? e.message : 'Could not reach the assistant. Check your internet and try again.'));
-  } finally { $('askBtn').disabled = false; }
+  } finally { clearInterval(lt); $('askBtn').disabled = false; }
 }
 $('askForm').addEventListener('submit', e => { e.preventDefault(); ask($('askIn').value); });
 $('sugg').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
