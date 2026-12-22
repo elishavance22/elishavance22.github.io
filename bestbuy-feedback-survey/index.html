@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b2a66">
 <title>BestBuy Supermarket – Feedback Survey</title>
 <style>
@@ -12,7 +12,8 @@
     --ink:#16191f; --muted:#6b7280; --line:#e6e8ee; --soft:#eef3ff;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;margin:0}
+  html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+  body{position:fixed;inset:0;width:100%}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
        background:radial-gradient(120% 80% at 100% 0%,#2a5bc4 0%,var(--brand) 40%,var(--brand-dark) 100%);
        overflow:hidden}
@@ -23,6 +24,7 @@
   .b3{width:90px;height:90px;background:var(--accent);bottom:22%;right:8%;animation-delay:-9s}
   @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,22px)}}
 
+  button,textarea{touch-action:manipulation}
   .app{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
   .top{display:flex;align-items:center;justify-content:space-between;color:#fff;min-height:44px}
   .back{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:1.2rem;cursor:pointer;transition:opacity .2s}
@@ -88,9 +90,9 @@
   .chips button.sel{border-color:var(--brand);background:var(--soft);color:var(--brand-dark);font-weight:700}
   .chips button.sel i{animation:bump .4s}
 
-  textarea{width:100%;min-height:150px;padding:16px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:1rem;resize:none;transition:border-color .2s}
+  textarea{width:100%;min-height:150px;padding:16px;border:2px solid var(--line);border-radius:16px;font:inherit;font-size:16px;resize:none;transition:border-color .2s}
   textarea:focus{outline:none;border-color:var(--brand)}
-  textarea.small{min-height:70px;margin-top:12px;font-size:.92rem;padding:12px 14px}
+  textarea.small{min-height:70px;margin-top:12px;font-size:16px;padding:12px 14px}
   .count{text-align:right;color:var(--muted);font-size:.75rem;margin-top:6px}
   .err{color:#b42318;text-align:center;font-size:.85rem;margin-top:10px;display:none}
 
@@ -302,6 +304,9 @@ $('send').onclick = async () => {
     btn.disabled = false; btn.textContent = 'Confirm';
   }
 };
+// Block pinch and double-tap zoom (some browsers ignore the viewport setting)
+['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 </script>
 </body>
 </html>
