@@ -77,7 +77,8 @@
     </div>
     <div class="grid">
       <div class="card wide"><h2>Rating breakdown</h2><div class="dist" id="dist"></div></div>
-      <div class="card wide"><h2>What customers want improved</h2><div id="improve"></div></div>
+      <div class="card"><h2>What customers want improved</h2><div id="improve"></div></div>
+      <div class="card"><h2>What they'd buy if we had it</h2><div id="products"></div></div>
       <div class="card wide"><h2>Written feedback</h2><div class="list" id="notes"></div></div>
     </div>
   </div>
@@ -96,7 +97,7 @@ function setKey(k){ try { localStorage.setItem('fbkey', k); } catch(e){} }
 
 function demoRows(){
   const imp = ['More product variety','Better prices & discounts','Keep items in stock','Faster checkout','Friendlier staff','Easier to find items'];
-  const pro = ['Fruits & vegetables','Toiletries & beauty','Baby products','Household & cleaning','Kitchen items','Pharmacy items'];
+  const pro = ['Fresh vegetables','Shawarma','Burgers','Fried chicken','Pizza','Jollof rice & local dishes'];
   const notes = ['Queue was long at 6pm','Please stock Indomie chicken pepper soup flavour','Staff were very helpful today','Bring back the Peak milk refill packs','',''];
   const out = [];
   for (let i = 0; i < 60; i++) {
@@ -156,6 +157,7 @@ function render(){
   $('dist').innerHTML = c.slice(1).map((v, i) => `<div>${v || ''}<i style="height:${v / m * 100}%;background:${hue(i + 1)}"></i><em>${i + 1}</em></div>`).join('');
 
   bars($('improve'), d.map(r => r.improve), d.length || 1);
+  bars($('products'), d.map(r => r.products), d.length || 1);
 
   const notes = d.filter(r => r.comments || r.improve_other || r.product_wish).sort((a, b) => new Date(b.time) - new Date(a.time));
   $('notes').innerHTML = notes.length ? notes.map(r => {
