@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCLEX-RN mock exam</title>
+<meta name="claude:search" content="An unofficial NCLEX-RN practice test with 85 original questions and no time limit. It opens on question 1. The user answers one question at a time, including case studies, bow-tie, matrix and dosage items, then gets a score by topic and explanations. Scrub-blue exam simulator, nursing board exam quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101b30);--ink:light-dark(#14213d,#e9eef8);--soft:light-dark(#e6eefb,#1b2b49);--blue:light-dark(#2b5aa6,#24498a);--line:light-dark(#b9c8e2,#3a4f78);--mute:light-dark(#4b5b7c,#a9b8d6);--red:light-dark(#c4262e,#ff8a8a);--ok:light-dark(#0b6b57,#6fdcc0);--link:light-dark(#2b5aa6,#9dc0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 16px}h2{font-size:26px;line-height:1.15;margin:0 0 14px}p{max-width:68ch;margin:0 0 14px}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.blue{background:var(--blue);color:#fff}
+button{font:inherit;font-weight:700;min-height:44px;padding:9px 20px;border-radius:6px;border:2px solid var(--link);background:none;color:var(--link);cursor:pointer}
+button.p{background:var(--blue);border-color:var(--blue);color:#fff}.blue button{border-color:#fff;color:#fff}.blue button.p{background:#fff;color:#1d4688}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #f2616a;outline-offset:2px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}li{margin-bottom:8px}ul{padding-left:20px;margin:0}.note{color:var(--mute);font-size:14px;padding:16px max(3vw,16px) 24px;max-width:1240px;margin:auto;width:100%}</style>
+<main id="exam">
+<style>
+#exam{min-height:100vh;display:flex;flex-direction:column}.bar{position:sticky;top:0;z-index:3;background:var(--blue);color:#fff;padding:8px max(3vw,16px);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.bar b{font-size:20px;font-variant-numeric:tabular-nums}.bar span{margin-right:auto}.bar button{border-color:#fff;color:#fff;padding:5px 14px}
+.prog{height:5px;background:var(--soft)}.prog i{display:block;height:100%;background:#f2616a}
+.work{flex:1;padding:26px max(3vw,16px) 40px;width:100%;max-width:1240px;margin:auto}.work.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.chart{background:var(--soft);padding:16px;border-radius:8px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tabs button{padding:6px 12px;font-size:15px;border-width:1px}.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.stem{font-size:19px;margin-bottom:18px;max-width:75ch}.opt{display:flex;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;cursor:pointer;min-height:46px}.opt:has(:checked){background:var(--soft);border-color:var(--link)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;flex:none;margin:3px 0;accent-color:#2b5aa6}
+table{border-collapse:collapse;width:100%;margin-bottom:18px}td,th{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:var(--soft)}.mx td+td,.mx th+th{text-align:center}
+select,input[type=text]{font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+.cz{line-height:2.6}.hl{font:inherit;display:inline;min-height:0;padding:3px 5px;border:0;border-bottom:2px dashed var(--link);border-radius:3px;color:var(--ink);text-align:left}.hl[aria-pressed=true]{background:#ffd84d;color:#14213d}.hlt{line-height:2.1}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bt h3{font-size:17px;margin:0 0 10px;line-height:1.25}.bt div:nth-child(2){background:var(--soft);padding:10px;margin:-10px 0;border-radius:8px}.bt .opt{padding:9px 10px;font-size:16px;background:var(--bg)}
+.ord{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 8px 8px 14px;margin-bottom:8px}.ord button{padding:4px 12px;font-size:15px}
+.foot{display:flex;gap:12px;margin-top:22px;align-items:center;flex-wrap:wrap}.exp{border-top:3px solid var(--blue);margin-top:22px;padding-top:14px}.y{color:var(--ok);font-weight:700}.n{color:var(--red);font-weight:700}
+#calc{position:fixed;right:16px;bottom:16px;z-index:4;background:var(--bg);border:2px solid var(--blue);border-radius:10px;padding:12px;width:236px}#calc output{display:block;text-align:right;font-size:24px;padding:4px 8px;background:var(--soft);margin-bottom:8px;overflow:hidden}#calc div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#calc button{padding:0;border-width:1px}
+dialog{border:0;border-radius:10px;padding:26px;max-width:min(460px,92vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b1730b0}
+@media(max-width:760px){.work.split{grid-template-columns:minmax(0,1fr)}}@media(max-width:620px){.bt{grid-template-columns:minmax(0,1fr)}.bt div:nth-child(2){margin:0}td,th{padding:7px 6px;font-size:14px}}
+</style>
+<div class="bar"><span id="where"></span><button id="calcBtn">Calculator</button><button id="endBtn">Finish early</button></div><div class="prog"><i id="pg"></i></div>
+<div class="work" id="work"></div>
+<p class="note">Unofficial study tool with original questions, not connected with NCSBN. Your score is a study guide, not a pass prediction. Your progress is saved in this browser.</p>
+<div id="calc" hidden><output id="cOut">0</output><div id="cKeys"></div></div>
+</main>
+<main id="done" hidden>
+<style>
+.big{font-size:clamp(64px,13vw,120px);line-height:1;font-weight:700}.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 40px;align-items:center}.cat{display:grid;grid-template-columns:minmax(0,1fr) 38% 56px;gap:10px 14px;align-items:center}.cat s{display:block;height:16px;background:var(--soft)}.cat i{display:block;height:100%;background:var(--blue)}
+.rv{border-top:1px solid var(--line);padding:20px 0}.rv summary{cursor:pointer;min-height:44px;font-weight:700}.rv ul{margin:12px 0}
+@media(max-width:620px){.res{grid-template-columns:minmax(0,1fr)}.cat{grid-template-columns:minmax(0,1fr) 25% 50px;font-size:15px}}
+</style>
+<section class="band blue"><div class="in res"><div class="big" id="score"></div><div><h1 style="font-size:34px">Your result</h1><p id="sum"></p><p>This is an average with partial credit. The real NCLEX has no percentage pass mark, so use the topic bars to decide what to study.</p><div class="row"><button class="p" id="again">Start again from question 1</button></div></div></div></section>
+<section class="band"><div class="in"><h2>Weakest topics first</h2><div class="cat" id="cats"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Review your answers</h2><div class="row" style="margin:0 0 16px"><button id="fMiss">Missed or partial</button><button id="fAll">All questions</button></div><div id="rev"></div></div></section>
+</main>
+<dialog id="dlg"><h2 id="dT"></h2><p id="dP"></p><div class="row"><button class="p" id="dY"></button><button id="dN"></button></div></dialog>
+<script src="questions.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='rn-mock-open-v1',by=Object.fromEntries(Q.map(q=>[q.id,q]));
+let S=null,cur=null,tab=0,shown=false,onlyMiss=true;
+const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
+const rng=str=>{let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(a,seed)=>{a=[...a];const r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const idx=(n,k)=>shuf([...Array(n).keys()],S.seed+cur.id+(k||''));
+const build=seed=>{const a=shuf(Q.filter(q=>!q.cs).map(q=>q.id),seed),cs=shuf(['A','B','C'],seed+'c');[52,30,9].forEach((p,i)=>a.splice(p,0,...Q.filter(q=>q.cs===cs[i]).map(q=>q.id)));return a};
+const keys=q=>q.s.map((x,i)=>x[1]===1?i:-1).filter(i=>i>=0);
+// returns [points, max]
+const score=(q,a)=>{
+ const m=(l,k)=>l.filter(i=>i<k).length;
+ const max={mc:1,num:1,ord:1,cz:1,bt:5,sata:q.k,seln:q.k,mx:q.rows?.length,hl:q.s&&keys(q).length}[q.t];
+ if(a==null)return[0,max];let p=0;
+ if(q.t==='mc')p=+(a===0);
+ if(q.t==='num')p=+(Math.abs(parseFloat(String(a).replace(/,/g,''))-q.a)<.001);
+ if(q.t==='ord')p=+a.every((x,i)=>x===i);
+ if(q.t==='cz')p=+a.every(x=>x===0);
+ if(q.t==='bt')p=m(a[0],2)+m(a[1],1)+m(a[2],2);
+ if(q.t==='seln')p=m(a,q.k);
+ if(q.t==='sata')p=Math.max(0,2*m(a,q.k)-a.length);
+ if(q.t==='mx')p=q.rows.filter((r,i)=>a[i]===r[1]).length;
+ if(q.t==='hl'){const k=keys(q);p=Math.max(0,a.reduce((s,i)=>s+(k.includes(i)?1:-1),0))}
+ return[p,max]};
+const ready=(q,a)=>a!=null&&({mc:()=>true,num:()=>/^\s*[\d,]*\.?\d+\s*$/.test(a),ord:()=>true,cz:()=>q.l.every((_,i)=>a[i]>=0&&a[i]!=null),bt:()=>a[0].length===2&&a[1].length===1&&a[2].length===2,sata:()=>a.length>0,seln:()=>a.length===q.k,mx:()=>q.rows.every((_,i)=>a[i]!=null),hl:()=>a.length>0})[q.t]();
+const table=t=>'<div class="scroll"><table>'+t.map((r,i)=>'<tr>'+r.map((c,j)=>i&&j?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')+'</table></div>';
+const show=id=>{for(const m of['exam','done'])$(m).hidden=m!==id;scrollTo(0,0)};
+const ask=(t,p,y,n,fn)=>{$('dT').textContent=t;$('dP').textContent=p;$('dY').textContent=y;$('dN').textContent=n||'';$('dN').hidden=!n;$('dY').onclick=()=>{$('dlg').close();fn&&fn()};$('dN').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal()};
+const lab={mc:'Choose one answer.',sata:'',seln:'',num:'',ord:'Use the buttons to move each item.',mx:'Choose one answer in each row.',cz:'Choose from each list. Both must be right to earn the point.',hl:'Tap a phrase to select or clear it.',bt:''};
+const chart=(q)=>{const c=CASES[q.cs],n=Math.min(tab,q.tabs.length-1),k=q.tabs[n];return`<section class="chart"><div class="tabs">${q.tabs.map((x,i)=>`<button data-tab="${i}" aria-pressed="${i===n}">${c[x][0]}</button>`).join('')}</div><div>${c[k][1]}</div></section>`};
+const opt=(type,name,i,txt,on,g='')=>`<label class="opt"><input type="${type}" name="${name}" value="${i}" data-g="${g}" ${on?'checked':''} ${shown?'disabled':''}><span>${txt}</span></label>`;
+const body=q=>{const a=S.draft;
+ if(q.t==='mc')return idx(q.o.length).map(i=>opt('radio','o',i,q.o[i],a===i)).join('');
+ if(q.t==='sata'||q.t==='seln')return idx(q.o.length).map(i=>opt('checkbox','o',i,q.o[i],a?.includes(i))).join('');
+ if(q.t==='num')return`<label>Answer <input type="text" inputmode="decimal" id="num" autocomplete="off" size="10" value="${a??''}" ${shown?'disabled':''}> ${q.u}</label>`;
+ if(q.t==='mx')return`<table class="mx"><tr><th>Finding</th>${q.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${q.rows.map((r,i)=>`<tr><td>${r[0]}</td>${q.cols.map((c,j)=>`<td><input type="radio" name="r${i}" data-r="${i}" value="${j}" aria-label="${r[0]}: ${c}" ${a?.[i]===j?'checked':''} ${shown?'disabled':''}></td>`).join('')}</tr>`).join('')}</table>`;
+ if(q.t==='cz')return`<p class="cz">${q.text.replace(/\{(\d)\}/g,(_,n)=>`<select data-z="${n}" aria-label="Blank ${+n+1}" ${shown?'disabled':''}><option value="">Select…</option>${idx(q.l[n].length,n).map(i=>`<option value="${i}" ${a?.[n]===i?'selected':''}>${q.l[n][i]}</option>`).join('')}</select>`)}</p>`;
+ if(q.t==='hl')return`<p class="hlt">${q.s.map((x,i)=>x[1]?`<button class="hl" data-h="${i}" aria-pressed="${!!a?.includes(i)}" ${shown?'disabled':''}>${x[0]}</button>`:x[0]).join('')}</p>`;
+ if(q.t==='bt')return`<div class="bt">${[['A','Actions to take: choose 2'],['C','Condition most likely: choose 1'],['P','What to monitor: choose 2']].map(([k,h],g)=>`<div><h3>${h}</h3>${idx(q[k].length,k).map(i=>opt(g===1?'radio':'checkbox','g'+g,i,q[k][i],a?.[g]?.includes(i),g)).join('')}</div>`).join('')}</div>`;
+ if(q.t==='ord')return a.map((x,i)=>`<div class="ord"><span>${i+1}. ${q.o[x]}</span><button data-mv="${i},-1" aria-label="Move up" ${!i||shown?'disabled':''}>Up</button><button data-mv="${i},1" aria-label="Move down" ${i===a.length-1||shown?'disabled':''}>Down</button></div>`).join('')};
+const li=(txt,right,picked)=>`<li>${txt} ${right?`<span class="y">${picked?'Correct, you chose this':'Correct answer'}</span>`:picked?'<span class="n">You chose this, incorrect</span>':''}</li>`;
+const list=(o,k,a=[])=>o.map((t,i)=>li(t,i<k,a.includes(i))).join('');
+const key=(q,a)=>{
+ if(q.t==='mc')return`<ul>${list(q.o,1,a==null?[]:[a])}</ul>`;
+ if(q.t==='sata'||q.t==='seln')return`<ul>${list(q.o,q.k,a||[])}</ul>`;
+ if(q.t==='num')return`<p>Your answer: ${a??'none'}. <span class="y">Correct: ${q.a.toLocaleString('en-US')} ${q.u}</span></p>`;
+ if(q.t==='mx')return`<ul>${q.rows.map((r,i)=>`<li>${r[0]}: <span class="y">${q.cols[r[1]]}</span>${a?.[i]===r[1]?'':` <span class="n">You chose: ${q.cols[a?.[i]]||'nothing'}</span>`}</li>`).join('')}</ul>`;
+ if(q.t==='cz')return`<p>${q.text.replace(/\{(\d)\}/g,(_,n)=>`<span class="y">${q.l[n][0]}</span>`+(a?.[n]===0?'':` <span class="n">(you chose: ${q.l[n][a?.[n]]||'nothing'})</span>`))}</p>`;
+ if(q.t==='hl')return`<ul>${q.s.map((x,i)=>x[1]?li(x[0],x[1]===1,a?.includes(i)):'').join('')}</ul>`;
+ if(q.t==='bt')return['A','C','P'].map((k,g)=>`<b>${['Actions','Condition','Monitor'][g]}</b><ul>${list(q[k],g===1?1:2,a?.[g]||[])}</ul>`).join('');
+ if(q.t==='ord')return`<p>Correct order:</p><ol>${q.o.map(x=>`<li>${x}</li>`).join('')}</ol>${a&&!a.every((x,i)=>x===i)?`<p>Your order: ${a.map(x=>x+1).join(', ')} (numbers from the list above)</p>`:''}`};
+const verdict=(q,a)=>{const[p,m]=score(q,a);return a==null?'<span class="n">Not answered</span>':p===m?'<span class="y">Correct</span>':p?`<span class="n">Partly correct, ${p} of ${m} points</span>`:'<span class="n">Incorrect</span>'};
+const render=()=>{
+ cur=by[S.ord[S.i]];const q=cur;
+ if(q.t==='ord'&&!S.draft){S.draft=idx(q.o.length);if(S.draft.every((x,i)=>x===i))S.draft.reverse()}
+ if(q.t==='bt'&&!S.draft)S.draft=[[],[],[]];
+ $('where').textContent=`Question ${S.i+1} of ${S.ord.length}`;$('pg').style.width=S.i/S.ord.length*100+'%';
+ const w=$('work');w.className='work'+(q.cs?' split':'');
+ w.innerHTML=(q.cs?chart(q):'')+`<section>${q.cs?`<p><b>Case study, item ${q.id[1]} of 6</b></p>`:''}<div class="stem">${q.q}</div>${q.tb?table(q.tb):''}${lab[q.t]?`<p style="color:var(--mute)">${lab[q.t]}</p>`:''}<div id="ans">${body(q)}</div>${shown?`<div class="exp"><p>${verdict(q,S.draft)}</p>${key(q,S.draft)}<p>${q.r}</p></div>`:''}<div class="foot"><button class="p" id="next"></button></div></section>`;
+ $('next').onclick=next;upd()};
+const upd=()=>{const b=$('next');b.textContent=S.mode==='prac'&&!shown?'Check answer':S.i===S.ord.length-1?'Submit and see my score':'Next question';b.disabled=!shown&&!ready(cur,S.draft);save()};
+const next=()=>{if(S.mode==='prac'&&!shown){S.ans[cur.id]=S.draft;shown=true;S.shown=true;render();return}
+ S.ans[cur.id]=S.draft;S.draft=null;shown=S.shown=false;
+ if(S.i===S.ord.length-1)return finish();S.i++;const n=by[S.ord[S.i]];tab=n.cs?n.tabs.length-1:0;if(n.cs&&n.id[1]==='1')tab=0;render();scrollTo(0,0)};
+const finish=()=>{S.done=Date.now();save();results()};
+const results=()=>{
+ if($('dlg').open)$('dlg').close();$('calc').hidden=true;show('done');
+ const f=S.ord.map(i=>{const[p,m]=score(by[i],S.ans[i]);return[by[i],p/m]}),base=S.mode==='exam'?f:f.filter(([q])=>q.id in S.ans),n=Object.keys(S.ans).length;
+ const avg=l=>l.length?Math.round(l.reduce((s,x)=>s+x[1],0)/l.length*100):0;
+ $('score').textContent=avg(base)+'%';
+  $('sum').textContent=`You answered ${n} of ${S.ord.length} questions and got ${base.filter(x=>x[1]===1).length} fully correct`+'.';
+ $('cats').innerHTML=Object.keys(CATS).map(c=>[c,base.filter(x=>x[0].c===c)]).filter(x=>x[1].length).map(([c,l])=>[c,avg(l)]).sort((a,b)=>a[1]-b[1]).map(([c,v])=>`<span>${CATS[c]}</span><s><i style="width:${v}%"></i></s><b>${v}%</b>`).join('');
+ review()};
+const review=()=>{$('fMiss').className=onlyMiss?'p':'';$('fAll').className=onlyMiss?'':'p';
+ const l=S.ord.map((i,n)=>[by[i],n]).filter(([q])=>(S.mode==='exam'||q.id in S.ans)&&(!onlyMiss||score(q,S.ans[q.id])[0]<score(q,S.ans[q.id])[1]));
+ $('rev').innerHTML=l.map(([q,n])=>`<details class="rv"><summary>${n+1}. ${q.q.split('<br>')[0]} ${verdict(q,S.ans[q.id])}</summary>${q.cs?`<div class="chart" style="margin:12px 0">${q.tabs.map(t=>`<p><b>${CASES[q.cs][t][0]}</b><br>${CASES[q.cs][t][1]}</p>`).join('')}</div>`:''}${q.q.includes('<br>')?`<p>${q.q}</p>`:''}${q.tb?table(q.tb):''}${key(q,S.ans[q.id])}<p>${q.r}</p><p style="color:var(--mute)">${CATS[q.c]}</p></details>`).join('')||'<p>Nothing to review here.</p>'};
+const start=mode=>{const seed=String(Date.now());S={mode,seed,ord:build(seed),i:0,ans:{},draft:null,t0:Date.now(),brk:0,done:0};shown=false;tab=0;save();show('exam');render()};
+const resume=()=>{if(S.done)return results();shown=!!S.shown;const n=by[S.ord[S.i]];tab=n.cs?n.tabs.length-1:0;show('exam');render()};
+$('again').onclick=()=>start('exam');
+$('fMiss').onclick=()=>{onlyMiss=true;review()};$('fAll').onclick=()=>{onlyMiss=false;review()};
+$('endBtn').onclick=()=>ask('End the test?',S.mode==='exam'?'Unanswered questions will count as zero.':'You will see results for the questions you answered.','End and see results','Keep going',finish);
+$('work').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.tab!=null){tab=+d.tab;const c=$('work').querySelector('.chart');c.outerHTML=chart(cur);$('work').querySelector(`[data-tab="${tab}"]`).focus()}
+ if(d.h!=null){const i=+d.h,a=S.draft||[];S.draft=a.includes(i)?a.filter(x=>x!==i):[...a,i];b.setAttribute('aria-pressed',S.draft.includes(i));upd()}
+ if(d.mv){const[i,v]=d.mv.split(',').map(Number),a=S.draft;[a[i],a[i+v]]=[a[i+v],a[i]];$('ans').innerHTML=body(cur);$('ans').querySelector(`[data-mv="${i+v},${v}"]:not(:disabled)`)?.focus();upd()}});
+$('work').addEventListener('input',e=>{const t=e.target,v=+t.value,q=cur;
+ if(t.id==='num')S.draft=t.value.replace(/[^\d.,]/g,'');
+ else if(t.dataset.r!=null){S.draft=S.draft||[];S.draft[+t.dataset.r]=v}
+ else if(t.dataset.z!=null){S.draft=S.draft||[];S.draft[+t.dataset.z]=t.value===''?null:v}
+ else if(t.dataset.g){const g=+t.dataset.g,a=S.draft[g];if(g===1)S.draft[1]=[v];else if(t.checked){if(a.length>=2)t.checked=false;else a.push(v)}else S.draft[g]=a.filter(x=>x!==v)}
+ else if(t.type==='radio')S.draft=v;
+ else if(t.type==='checkbox'){const a=S.draft||[];if(t.checked&&q.t==='seln'&&a.length>=q.k){t.checked=false;return}S.draft=t.checked?[...a,v]:a.filter(x=>x!==v)}
+ upd()});
+// calculator
+let ac=null,op=null,en='0',fresh=true;const num=x=>String(+x.toPrecision(10));
+const calc=(a,b,o)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:a/b;
+$('cKeys').innerHTML=[...'789÷456×123−0.=+'].map(k=>`<button data-k="${k}">${k}</button>`).join('')+'<button data-k="C" style="grid-column:span 2">Clear</button><button data-k="X" style="grid-column:span 2">Close</button>';
+$('cKeys').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='X')return void($('calc').hidden=true);
+ if(k==='C'){ac=op=null;en='0';fresh=true}
+ else if(/[\d.]/.test(k)){if(fresh){en=k==='.'?'0.':k;fresh=false}else if(!(k==='.'&&en.includes('.'))&&en.length<12)en=en==='0'&&k!=='.'?k:en+k}
+ else{if(op&&!fresh)en=num(calc(ac,+en,op));ac=+en;op=k==='='?null:k;fresh=true}
+ $('cOut').textContent=en};
+$('calcBtn').onclick=()=>$('calc').hidden=!$('calc').hidden;
+const boot=d=>{try{S=d?.S||JSON.parse(localStorage.getItem(KEY))}catch(e){S=d?.S||null}if(S&&!S.ord?.every(i=>by[i]))S=null;S?resume():start('exam')};
+boot();
+}
+</script></body></html>
