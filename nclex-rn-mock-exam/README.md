@@ -12,3 +12,5 @@ An unofficial NCLEX-RN practice test with 85 original questions and no time limi
 The questions are original, not real exam items, and have not been reviewed by a nurse educator. This project is not connected with NCSBN. NCLEX-RN is a registered trademark of NCSBN.
 
 To change a question, edit `questions.js`.
+
+Progress is saved in the browser used to take the test.
